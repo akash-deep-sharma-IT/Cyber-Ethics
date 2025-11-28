@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Ethics: Digital Responsibility Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #0d47a1;
+            --secondary: #2196f3;
+            --accent: #ff5722;
+            --light: #f5f9ff;
+            --dark: #0a2a5a;
+            --text: #333;
+            --text-light: #666;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f5ff, #e3f2fd);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: #fff;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .project-by {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+        
+        /* Navigation Styles */
+        nav {
+            background-color: var(--dark);
+            padding: 10px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-links li {
+            margin: 0 8px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: block;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a.active {
+            background-color: var(--accent);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.8), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        /* Main Content Sections */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .definition-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            position: relative;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .definition-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .definition-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Benefits Section */
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-img {
+            height: 200px;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .benefit-content {
+            padding: 25px;
+        }
+        
+        .benefit-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Topics Section */
+        .topics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border-top-color: var(--accent);
+        }
+        
+        .topic-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-card h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .topic-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Detailed Content Styles */
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin: 40px auto;
+        }
+        
+        .content-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .content-section h4 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        .content-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .content-section ul, .content-section ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        .content-section li {
+            margin-bottom: 8px;
+        }
+        
+        .content-img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Table Styles */
+        .ethics-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .ethics-table th, .ethics-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .ethics-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .ethics-table tr:nth-child(even) {
+            background-color: #f8fbff;
+        }
+        
+        .ethics-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.3);
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(13, 71, 161, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+        }
+        
+        .btn-accent:hover {
+            background-color: #e64a19;
+            box-shadow: 0 6px 15px rgba(255, 87, 34, 0.4);
+        }
+        
+        /* Acknowledgement Page */
+        .acknowledgement-section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin: 40px auto;
+        }
+        
+        .acknowledgement-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .acknowledgement-section ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .acknowledgement-section li {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8fbff;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Bibliography Page */
+        .bibliography-section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin: 40px auto;
+        }
+        
+        .bibliography-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .reference-list {
+            margin: 30px 0;
+        }
+        
+        .reference {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .reference:last-child {
+            border-bottom: none;
+        }
+        
+        .reference a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .reference a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark);
+                flex-direction: column;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease;
+            }
+            
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            .nav-links li {
+                margin: 10px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .project-by {
+                text-align: center;
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+                <h1>Cyber Ethics</h1>
+            </div>
+            <div class="project-by">
+                <p>Made by Akash Deep Sharma</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <button class="mobile-toggle">☰</button>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="privacy">Privacy</a></li>
+                <li><a href="#" class="nav-link" data-page="cyberbullying">Cyberbullying</a></li>
+                <li><a href="#" class="nav-link" data-page="security">Security</a></li>
+                <li><a href="#" class="nav-link" data-page="intellectual">Intellectual Property</a></li>
+                <li><a href="#" class="nav-link" data-page="digital-footprint">Digital Footprint</a></li>
+                <li><a href="#" class="nav-link" data-page="acknowledgement">Acknowledgement</a></li>
+                <li><a href="#" class="nav-link" data-page="bibliography">Bibliography</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Home Page -->
+    <div id="home" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>Navigating the Digital Moral Landscape</h2>
+                <p>Understanding the ethical implications of our actions in cyberspace is crucial for building a safe, respectful, and trustworthy digital world.</p>
+                <a href="#definition" class="btn btn-accent">Explore Cyber Ethics</a>
+            </div>
+        </section>
+        
+        <!-- Definition Section -->
+        <section id="definition">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What is Cyber Ethics?</h2>
+                </div>
+                
+                <div class="definition-box">
+                    <h3>Defining Digital Morality</h3>
+                    <p>Cyber ethics is a branch of applied ethics that examines the moral, legal, and social issues arising in the digital realm. It provides guidelines for responsible behavior online, addressing questions of right and wrong as they pertain to internet use, digital technologies, and virtual environments. At its core, cyber ethics seeks to establish a framework for ethical decision-making in cyberspace, balancing individual freedoms with collective responsibilities to create a safe, equitable, and respectful digital ecosystem for all users.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Benefits Section -->
+        <section style="background-color: #eef5ff;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Benefits of Cyber Ethics</h2>
+                </div>
+                
+                <div class="benefits-container">
+                    <div class="benefit-card">
+                        <div class="benefit-img"><i class="fas fa-lock"></i></div>
+                        <div class="benefit-content">
+                            <h3>Safeguarding Privacy</h3>
+                            <p>Cyber ethics promotes respect for personal privacy and data protection. By establishing ethical guidelines for data collection, storage, and usage, we prevent unauthorized access to sensitive information and protect individuals from identity theft, financial fraud, and other privacy violations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-img"><i class="fas fa-users"></i></div>
+                        <div class="benefit-content">
+                            <h3>Responsible Digital Citizenship</h3>
+                            <p>Ethical behavior online fosters responsible digital citizenship. This includes respecting others, engaging in constructive communication, understanding digital rights and responsibilities, and contributing positively to online communities, creating a more inclusive and respectful digital environment.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-img"><i class="fas fa-shield-alt"></i></div>
+                        <div class="benefit-content">
+                            <h3>Reducing Cybercrime Risks</h3>
+                            <p>Ethical frameworks help combat cybercrime by establishing clear boundaries between acceptable and unacceptable behavior. This reduces incidents of hacking, phishing, malware distribution, and other malicious activities, making the internet safer for all users.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-img"><i class="fas fa-briefcase"></i></div>
+                        <div class="benefit-content">
+                            <h3>Professional Integrity</h3>
+                            <p>In business and professional contexts, cyber ethics ensures fair competition, protects intellectual property, and maintains trust in digital transactions. This fosters innovation while preventing unethical practices like corporate espionage or deceptive marketing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Topics Section -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Key Topics in Cyber Ethics</h2>
+                </div>
+                
+                <div class="topics-container">
+                    <div class="topic-card" data-page="privacy">
+                        <h3><i class="fas fa-user-secret"></i> Online Identity Protection</h3>
+                        <p>Understanding how to safeguard personal information and prevent identity theft in digital environments.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="privacy">
+                        <h3><i class="fas fa-eye"></i> Digital Privacy Rights</h3>
+                        <p>Examining the balance between personal privacy, surveillance, and data collection practices.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="cyberbullying">
+                        <h3><i class="fas fa-ban"></i> Cyberbullying Prevention</h3>
+                        <p>Addressing online harassment, its impacts, and strategies for creating safer online spaces.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="intellectual">
+                        <h3><i class="fas fa-lightbulb"></i> Intellectual Property</h3>
+                        <p>Navigating copyright, fair use, and ethical sharing of digital content and creations.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="security">
+                        <h3><i class="fas fa-balance-scale"></i> Cyber Laws & Regulations</h3>
+                        <p>Understanding legal frameworks governing digital behavior across jurisdictions.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="security">
+                        <h3><i class="fas fa-robot"></i> AI Ethics</h3>
+                        <p>Examining ethical considerations in artificial intelligence development and deployment.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="digital-footprint">
+                        <h3><i class="fas fa-shoe-prints"></i> Digital Footprint Management</h3>
+                        <p>Understanding the permanence of online actions and managing one's digital legacy.</p>
+                    </div>
+                    
+                    <div class="topic-card" data-page="digital-footprint">
+                        <h3><i class="fas fa-newspaper"></i> Misinformation & Fake News</h3>
+                        <p>Addressing the ethical responsibility in creating, sharing, and consuming online information.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Privacy Page -->
+    <div id="privacy" class="page-content">
+        <section class="content-section">
+            <div class="container">
+                <h3>Online Privacy and Data Protection</h3>
+                
+                <p>Online privacy refers to the protection of an individual's personal information while they are connected to the internet. In today's digital age, where vast amounts of personal data are collected, stored, and analyzed, maintaining privacy has become a critical ethical concern.</p>
+                
+                <div class="content-img">
+                    <img src="https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Data Privacy Concept">
+                </div>
+                
+                <h4>Key Privacy Concerns</h4>
+                <ul>
+                    <li><strong>Data Collection:</strong> Websites and apps often collect more information than necessary for their services.</li>
+                    <li><strong>Data Sharing:</strong> Personal information is frequently sold to third parties without explicit consent.</li>
+                    <li><strong>Surveillance:</strong> Government and corporate monitoring of online activities.</li>
+                    <li><strong>Data Breaches:</strong> Unauthorized access to sensitive personal information.</li>
+                </ul>
+                
+                <h4>Ethical Principles for Data Protection</h4>
+                <table class="ethics-table">
+                    <tr>
+                        <th>Principle</th>
+                        <th>Description</th>
+                        <th>Application</th>
+                    </tr>
+                    <tr>
+                        <td>Consent</td>
+                        <td>Obtain explicit permission before collecting personal data</td>
+                        <td>Clear opt-in mechanisms, not pre-checked boxes</td>
+                    </tr>
+                    <tr>
+                        <td>Transparency</td>
+                        <td>Clearly communicate how data will be used</td>
+                        <td>Privacy policies in plain language</td>
+                    </tr>
+                    <tr>
+                        <td>Minimization</td>
+                        <td>Collect only data essential for the stated purpose</td>
+                        <td>Avoid collecting unnecessary personal information</td>
+                    </tr>
+                    <tr>
+                        <td>Security</td>
+                        <td>Implement measures to protect collected data</td>
+                        <td>Encryption, access controls, regular audits</td>
+                    </tr>
+                    <tr>
+                        <td>Accountability</td>
+                        <td>Take responsibility for data handling practices</td>
+                        <td>Data protection officers, compliance frameworks</td>
+                    </tr>
+                </table>
+                
+                <h4>Best Practices for Protecting Your Privacy Online</h4>
+                <ol>
+                    <li>Use strong, unique passwords for each online account</li>
+                    <li>Enable two-factor authentication whenever possible</li>
+                    <li>Regularly review privacy settings on social media and apps</li>
+                    <li>Be cautious about sharing personal information online</li>
+                    <li>Use a VPN when connecting to public Wi-Fi networks</li>
+                    <li>Regularly update software and applications</li>
+                    <li>Use privacy-focused browsers and search engines</li>
+                </ol>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="home"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="cyberbullying">Next: Cyberbullying <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="btn nav-link" data-page="privacy"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Cyberbullying Page -->
+    <div id="cyberbullying" class="page-content">
+        <section class="content-section">
+            <div class="container">
+                <h3>Cyberbullying: Prevention and Response</h3>
+                
+                <p>Cyberbullying involves the use of digital technologies to harass, threaten, embarrass, or target another person. Unlike traditional bullying, cyberbullying can occur 24/7, reach a wide audience quickly, and perpetrators can often remain anonymous.</p>
+                
+                <div class="content-img">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stop Cyberbullying">
+                </div>
+                
+                <h4>Forms of Cyberbullying</h4>
+                <ul>
+                    <li><strong>Harassment:</strong> Repeatedly sending offensive, rude, and insulting messages</li>
+                    <li><strong>Denigration:</strong> Spreading rumors or posting false information to damage reputation</li>
+                    <li><strong>Impersonation:</strong> Pretending to be someone else to damage their reputation</li>
+                    <li><strong>Outing:</strong> Sharing someone's secrets or embarrassing information online</li>
+                    <li><strong>Exclusion:</strong> Intentionally excluding someone from online groups or activities</li>
+                </ul>
+                
+                <h4>Ethical Responses to Cyberbullying</h4>
+                <ol>
+                    <li><strong>Don't retaliate:</strong> Responding with aggression often escalates the situation.</li>
+                    <li><strong>Document evidence:</strong> Save screenshots, messages, and other evidence of bullying.</li>
+                    <li><strong>Report to platforms:</strong> Use reporting mechanisms on social media sites and apps.</li>
+                    <li><strong>Support victims:</strong> Offer emotional support and help them report the bullying.</li>
+                    <li><strong>Promote positivity:</strong> Counteract negativity by sharing positive content online.</li>
+                    <li><strong>Educate others:</strong> Raise awareness about cyberbullying and its consequences.</li>
+                </ol>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="privacy"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="security">Next: Security <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="btn nav-link" data-page="cyberbullying"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Security Page -->
+    <div id="security" class="page-content">
+        <section class="content-section">
+            <div class="container">
+                <h3>Cybersecurity Fundamentals</h3>
+                
+                <p>Cybersecurity involves protecting internet-connected systems, including hardware, software, and data, from cyber threats. Ethical cybersecurity practices focus on protecting information while respecting privacy and legal boundaries.</p>
+                
+                <div class="content-img">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cybersecurity Concept">
+                </div>
+                
+                <h4>Common Cyber Threats</h4>
+                <ul>
+                    <li><strong>Malware:</strong> Malicious software designed to damage or gain unauthorized access</li>
+                    <li><strong>Phishing:</strong> Fraudulent attempts to obtain sensitive information</li>
+                    <li><strong>Ransomware:</strong> Malware that encrypts data and demands payment for decryption</li>
+                    <li><strong>DDoS Attacks:</strong> Overwhelming a system with traffic to make it unavailable</li>
+                    <li><strong>Social Engineering:</strong> Manipulating people into revealing confidential information</li>
+                </ul>
+                
+                <h4>Ethical Cybersecurity Practices</h4>
+                <table class="ethics-table">
+                    <tr>
+                        <th>Practice</th>
+                        <th>Description</th>
+                        <th>Benefit</th>
+                    </tr>
+                    <tr>
+                        <td>Regular Updates</td>
+                        <td>Keep all software and systems up-to-date</td>
+                        <td>Patches security vulnerabilities</td>
+                    </tr>
+                    <tr>
+                        <td>Strong Authentication</td>
+                        <td>Use multi-factor authentication methods</td>
+                        <td>Prevents unauthorized access</td>
+                    </tr>
+                    <tr>
+                        <td>Data Encryption</td>
+                        <td>Protect sensitive data with encryption</td>
+                        <td>Secures data even if intercepted</td>
+                    </tr>
+                    <tr>
+                        <td>Regular Backups</td>
+                        <td>Maintain offline backups of important data</td>
+                        <td>Enables recovery after attacks</td>
+                    </tr>
+                    <tr>
+                        <td>Security Awareness</td>
+                        <td>Educate users about security risks</td>
+                        <td>Prevents social engineering attacks</td>
+                    </tr>
+                </table>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="cyberbullying"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="intellectual">Next: Intellectual Property <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="btn nav-link" data-page="security"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Intellectual Property Page -->
+    <div id="intellectual" class="page-content">
+        <section class="content-section">
+            <div class="container">
+                <h3>Intellectual Property in the Digital Age</h3>
+                
+                <p>Intellectual property (IP) refers to creations of the mind, such as inventions, literary and artistic works, designs, symbols, names, and images used in commerce. In the digital world, protecting intellectual property while respecting others' rights is an essential ethical consideration.</p>
+                
+                <div class="content-img">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Intellectual Property">
+                </div>
+                
+                <h4>Types of Intellectual Property</h4>
+                <ul>
+                    <li><strong>Copyright:</strong> Protects original works of authorship (books, music, software)</li>
+                    <li><strong>Patents:</strong> Protects inventions and processes</li>
+                    <li><strong>Trademarks:</strong> Protects brand names, logos, and slogans</li>
+                    <li><strong>Trade Secrets:</strong> Protects confidential business information</li>
+                </ul>
+                
+                <h4>Ethical Considerations for Digital IP</h4>
+                <ol>
+                    <li>Respect copyright laws when sharing digital content</li>
+                    <li>Properly attribute content creators when using their work</li>
+                    <li>Understand fair use provisions and limitations</li>
+                    <li>Avoid plagiarism in all forms, including digital content</li>
+                    <li>Respect software licensing agreements</li>
+                    <li>Protect your own intellectual property while respecting others' rights</li>
+                </ol>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="security"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="digital-footprint">Next: Digital Footprint <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="btn nav-link" data-page="intellectual"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Digital Footprint Page -->
+    <div id="digital-footprint" class="page-content">
+        <section class="content-section">
+            <div class="container">
+                <h3>Managing Your Digital Footprint</h3>
+                
+                <p>A digital footprint refers to the trail of data you leave behind when using the internet. This includes websites you visit, emails you send, and information you submit online. Ethical management of your digital footprint involves being mindful of what you share and understanding its long-term implications.</p>
+                
+                <div class="content-img">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Digital Footprint">
+                </div>
+                
+                <h4>Components of a Digital Footprint</h4>
+                <ul>
+                    <li><strong>Active Footprint:</strong> Data you intentionally share online (social media posts, comments)</li>
+                    <li><strong>Passive Footprint:</strong> Data collected without your explicit knowledge (cookies, browsing history)</li>
+                    <li><strong>Public Footprint:</strong> Information available to anyone online</li>
+                    <li><strong>Private Footprint:</strong> Data visible only to you or specific groups</li>
+                </ul>
+                
+                <h4>Ethical Management Strategies</h4>
+                <table class="ethics-table">
+                    <tr>
+                        <th>Strategy</th>
+                        <th>Implementation</th>
+                        <th>Benefit</th>
+                    </tr>
+                    <tr>
+                        <td>Mindful Sharing</td>
+                        <td>Think before posting personal information</td>
+                        <td>Protects privacy and reputation</td>
+                    </tr>
+                    <tr>
+                        <td>Privacy Settings</td>
+                        <td>Regularly review and adjust platform settings</td>
+                        <td>Controls who sees your information</td>
+                    </tr>
+                    <tr>
+                        <td>Digital Cleanup</td>
+                        <td>Periodically review and remove outdated content</td>
+                        <td>Maintains a positive online presence</td>
+                    </tr>
+                    <tr>
+                        <td>Professionalism</td>
+                        <td>Maintain appropriate boundaries between personal and professional</td>
+                        <td>Protects career opportunities</td>
+                    </tr>
+                </table>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="intellectual"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="acknowledgement">Next: Acknowledgement <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="btn nav-link" data-page="digital-footprint"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Acknowledgement Page -->
+    <div id="acknowledgement" class="page-content">
+        <section class="acknowledgement-section">
+            <div class="container">
+                <h3>Acknowledgement</h3>
+                <p>I would like to express my sincere gratitude to all those who have supported and contributed to the successful completion of this project on Cyber Ethics.</p>
+                
+                <ul>
+                    <li>
+                        <strong>My Educational Institution:</strong> For providing the necessary resources and environment to conduct this research.
+                    </li>
+                    <li>
+                        <strong>Principal:</strong> For encouragement and support throughout this project.
+                    </li>
+                    <li>
+                        <strong>Teachers:</strong> For their valuable guidance, suggestions, and support during the course of this project.
+                    </li>
+                    <li>
+                        <strong>Parents:</strong> For their invaluable encouragement and support at every stage of this project.
+                    </li>
+                    <li>
+                        <strong>Department Faculty:</strong> For sharing their expertise and knowledge.
+                    </li>
+                    <li>
+                        <strong>College Library:</strong> For providing access to valuable resources and research materials.
+                    </li>
+                </ul>
+                
+                <p>This project would not have been possible without the collective support and contributions of all these individuals and institutions.</p>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="digital-footprint"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="bibliography">Bibliography <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="btn nav-link" data-page="acknowledgement"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Bibliography Page -->
+    <div id="bibliography" class="page-content">
+        <section class="bibliography-section">
+            <div class="container">
+                <h3>Bibliography</h3>
+                <p>The following resources were consulted during the research and development of this project:</p>
+                
+                <div class="reference">
+                    <h3><i class="fas fa-newspaper"></i> Research Papers & Articles</h3>
+                    <ul>
+                        <li>
+                            <strong>Ethical Dimensions of Artificial Intelligence in India</strong><br>
+                            Sharma, R., & Patel, S. (2023). Indian Journal of Technology Ethics, 12(3), 45-62
+                        </li>
+                        <li>
+                            <strong>Cyberbullying in Indian Educational Institutions</strong><br>
+                            Gupta, A., & Reddy, P. (2022). Journal of Digital Safety, 8(2), 112-130
+                        </li>
+                        <li>
+                            <strong>Data Protection Framework: A Comparative Analysis</strong><br>
+                            National Law School of India Review (2021). 33(4), 201-225
+                        </li>
+                        <li>
+                            <strong>Digital Literacy and Cyber Ethics in Rural India</strong><br>
+                            Singh, M., & Iyer, K. (2020). Indian Journal of Information Technology, 15(1), 34-48
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="reference">
+                    <h3><i class="fas fa-globe"></i> Online Resources</h3>
+                    <ul>
+                        <li>
+                            <strong>Indian Computer Emergency Response Team (CERT-In)</strong><br>
+                            <a href="https://www.cert-in.org.in" target="_blank">https://www.cert-in.org.in</a><br>
+                            National nodal agency for cybersecurity
+                        </li>
+                        <li>
+                            <strong>Digital India Initiative</strong><br>
+                            <a href="https://www.digitalindia.gov.in" target="_blank">https://www.digitalindia.gov.in</a><br>
+                            Government of India's flagship program for digital empowerment
+                        </li>
+                        <li>
+                            <strong>Data Security Council of India (DSCI)</strong><br>
+                            <a href="https://www.dsci.in" target="_blank">https://www.dsci.in</a><br>
+                            Premier industry body on data protection in India
+                        </li>
+                        <li>
+                            <strong>National Cyber Crime Reporting Portal</strong><br>
+                            <a href="https://cybercrime.gov.in" target="_blank">https://cybercrime.gov.in</a><br>
+                            Government portal for reporting cyber crimes
+                        </li>
+                        <li>
+                            <strong>NASSCOM Cyber Security Task Force</strong><br>
+                            <a href="https://nasscom.in/cyber-security" target="_blank">https://nasscom.in/cyber-security</a><br>
+                            Industry initiative for cybersecurity development
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="reference">
+                    <h3><i class="fas fa-gavel"></i> Legal Framework</h3>
+                    <ul>
+                        <li>
+                            <strong>Information Technology Act, 2000</strong><br>
+                            Ministry of Law and Justice, Government of India
+                        </li>
+                        <li>
+                            <strong>Digital Personal Data Protection Act, 2023</strong><br>
+                            Ministry of Electronics and Information Technology
+                        </li>
+                        <li>
+                            <strong>National Cyber Security Policy, 2013</strong><br>
+                            Department of Electronics and Information Technology
+                        </li>
+                        <li>
+                            <strong>Indian Penal Code (Relevant Cyber Crime Sections)</strong><br>
+                            Ministry of Home Affairs
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="reference">
+                    <h3><i class="fas fa-university"></i> Educational Resources</h3>
+                    <ul>
+                        <li>
+                            <strong>National Institute of Electronics & Information Technology (NIELIT)</strong><br>
+                            Cybersecurity course materials and resources
+                        </li>
+                        <li>
+                            <strong>UGC NET Cyber Law Study Material</strong><br>
+                            University Grants Commission
+                        </li>
+                        <li>
+                            <strong>Digital Literacy and Online Safety Curriculum</strong><br>
+                            Central Board of Secondary Education (CBSE)
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn nav-link" data-page="acknowledgement"><i class="fas fa-arrow-left"></i> Previous</a>
+                    <a href="#" class="btn btn-accent nav-link" data-page="home">Back to Home <i class="fas fa-home"></i></a>
+                    <a href="#" class="btn nav-link" data-page="bibliography"><i class="fas fa-arrow-up"></i> Top</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cyber Ethics Project</h3>
+                    <p>This comprehensive educational resource explores the ethical dimensions of our digital lives, providing insights and guidance for responsible online behavior.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="privacy">Privacy</a></li>
+                        <li><a href="#" class="nav-link" data-page="cyberbullying">Cyberbullying</a></li>
+                        <li><a href="#" class="nav-link" data-page="security">Security</a></li>
+                        <li><a href="#" class="nav-link" data-page="intellectual">Intellectual Property</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Additional Pages</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="digital-footprint">Digital Footprint</a></li>
+                        <li><a href="#" class="nav-link" data-page="acknowledgement">Acknowledgement</a></li>
+                        <li><a href="#" class="nav-link" data-page="bibliography">Bibliography</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Made by Akash Deep Sharma</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Navigation Toggle
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Page Navigation System
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get target page
+                const targetPage = this.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update active link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Topic card navigation
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const targetPage = this.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update active link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('data-page') === targetPage) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
